@@ -97,9 +97,55 @@ criar(req: Request, res: Response) {
     cache.flushAll();
 
     return res.status(201).json(novoProduto);
+
 }
 
+atualizar(req: Request, res: Response) {
+    const id = Number(req.params.id);
 
+    const produto = this.produtos.find(p => p.id === id);
+
+    if (!produto) {
+        return res.status(404).json({
+            mensagem: "Produto não encontrado"
+        });
+    }
+
+    const { nome, categoria, preco, ativo } = req.body;
+
+    produto.nome = nome;
+    produto.categoria = categoria;
+    produto.preco = preco;
+    produto.ativo = ativo;
+
+    cache.flushAll();
+
+    return res.status(200).json({
+        mensagem: "Produto atualizado com sucesso",
+        produto
+    });
+}
+
+excluir(req: Request, res: Response) {
+    const id = Number(req.params.id);
+
+    const indice = this.produtos.findIndex(p => p.id === id);
+
+    if (indice === -1) {
+        return res.status(404).json({
+            mensagem: "Produto não encontrado"
+        });
+    }
+
+    const [produtoRemovido] = this.produtos.splice(indice, 1);
+
+    cache.flushAll();
+
+    return res.status(200).json({
+        mensagem: "Produto excluído com sucesso",
+        produto: produtoRemovido
+    });
+}
 
 }
 

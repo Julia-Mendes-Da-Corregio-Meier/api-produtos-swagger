@@ -147,5 +147,78 @@ router.post("/produtos", validarProduto, (req, res) => {
     return ProdutoController.criar(req, res);
 });
 
+/**
+ * @swagger
+ * /produtos/{id}:
+ *   put:
+ *     summary: Atualiza um produto existente
+ *     tags:
+ *       - Produtos
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - nome
+ *               - categoria
+ *               - preco
+ *               - ativo
+ *             properties:
+ *               nome:
+ *                 type: string
+ *                 example: Monitor Gamer
+ *               categoria:
+ *                 type: string
+ *                 example: informatica
+ *               preco:
+ *                 type: number
+ *                 example: 1800
+ *               ativo:
+ *                 type: boolean
+ *                 example: true
+ *     responses:
+ *       200:
+ *         description: Produto atualizado
+ *       404:
+ *         description: Produto não encontrado
+ */
+
+router.put("/produtos/:id", validarProduto, (req, res) => {
+    return ProdutoController.atualizar(req, res);
+});
+
+/**
+ * @swagger
+ * /produtos/{id}:
+ *   delete:
+ *     summary: Exclui um produto
+ *     tags:
+ *       - Produtos
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Produto excluído com sucesso
+ *       404:
+ *         description: Produto não encontrado
+ */
+
+router.delete("/produtos/:id", (req, res) => {
+    return ProdutoController.excluir(req, res);
+});
+
+
 export default router;
 
